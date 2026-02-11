@@ -1,0 +1,202 @@
+---
+title: "Intro to R: Basic Functions"
+author: "Adam Roberts (adapted from Curt Signorino)"
+date: last-modified
+editor: visual 
+---
+
+## Topics
+
+-   R as a calculator
+-   Assigning values to variables
+-   Vectors
+-   Basic vector operations
+
+This file is a Quarto document that runs R code. It is divided into text and "code chunks," where we can run R code.
+
+As we work through topics, you can type in the commands in the console manually. You can also run individual lines of code in the document itself by either hitting `Cmd-Return` (on Mac) or `Ctrl-Enter` (Windows), or clicking on the **Run** button at the top of the editor pane. You can run entire code chunks by either clicking the green arrow in the top right corner of the code chunk, or hitting `Ctrl-Shift-Enter`. You should see the command executed in the R console pane.
+
+## Clearing Memory
+
+Before starting a new activity, it's best practice to clear memory so we can start with a fresh slate.
+
+```{r}
+rm(list = ls()) # clear memory
+```
+
+------------------------------------------------------------------------
+
+## What is a Comment?
+
+Comments in R are preceded by the `#` symbol. They are ignored by the R interpreter. Execute the following lines, and notice how only one will be evaluated.
+
+```{r}
+#2+2
+3+3
+```
+
+------------------------------------------------------------------------
+
+## R as a Calculator
+
+We can use R's console simply as a calculator. Try executing the following lines:
+
+```{r}
+2 + 2
+10 / 4
+2^4
+```
+
+When doing arithmetic -- or any calculations -- be careful of the "precedence" of operations, i.e., which calculations are performed first. For example:
+
+```{r}
+1 - 4 / 2 # evaluates as 1-(4/2) = -1
+2^3 / 2   # evaluates as (2^3)/2 = 8/2 = 4
+```
+
+When in doubt, use parentheses `()` to control the evaluation order.
+
+Numerous math and statistics functions are available in R:
+
+```{r}
+sqrt(2)          # square root of 2
+log(7.1)         # R default: log(x) is ln(x)
+log(100, base = 10) # log base 10
+log10(100)
+exp(2)           # e^2
+factorial(5)     # 5! = 5*4*3*2*1
+```
+
+We can perform multiple calculations -- but again, be careful of precedence:
+
+```{r}
+log(sqrt(4))
+```
+
+Sometimes R will tell you when you've tried to do something you shouldn't have:
+
+```{r}
+log(0)    # -Inf = -infinity
+log(-.01) # NaN = "not a number"
+```
+
+------------------------------------------------------------------------
+
+## Variables and Assignment
+
+We can create variables (or objects) and assign values to them. When we use those variables in a calculation, they will evaluate to the value we assigned them.
+
+For assignment, we can use `&lt;-` or `=`.
+
+Before you execute the following, look at your **Environment** tab. Notice that `x`, `y`, and `z` are not shown there. They haven't been defined.
+
+```{r}
+x <- 4
+y = 2
+z = 10 / 2
+```
+
+After executing the above three lines, notice that: 1. There was no output in the R console. 2. `x`, `y`, and `z` are now shown in the **Environment** pane.
+
+```{r}
+x # let's see what they equal
+y
+z
+```
+
+Let's see what `w` is equal to:
+
+```{r}
+#w
+```
+
+We can perform calculations using variables we have already created:
+
+```{r}
+(x - y) * z
+```
+
+We can assign those results to new variables:
+
+```{r}
+frog = (x - y) * z
+frog
+```
+
+------------------------------------------------------------------------
+
+## Practice 1
+
+See `02_Intro_to_R_pt1_Practice1.pdf`.
+
+------------------------------------------------------------------------
+
+## Vectors
+
+Vectors are one-dimensional containers for multiple scalar values -- e.g., a list of numbers. (Note, though, that R uses the term "list" in a slightly different way.)
+
+We can use the `c()` concatenate command to create a vector:
+
+```{r}
+x = c(1, 2, 3, 4)
+x
+```
+
+We can also create a sequence of values from `a` to `b` using `a:b`:
+
+```{r}
+y = -2:2
+y
+```
+
+`:` is a special case of the more general `seq()` command, which has lots of options:
+
+```{r}
+y2 = seq(-2, 2)
+y2
+seq(-2, 2, by = 1)
+seq(-2, 2)
+```
+
+when we analyze a variable in a dataset, we'll think of it as a vector. more on that later.
+
+Scalar operations on vectors:
+
+```{r}
+y 
+y + 1 # adds 1 to each element 
+y * 2 # multiplies each element by 2
+```
+
+### Vector Functions
+
+Let's combine x and y and call it z.
+
+```{r}
+x 
+y 
+z = c(x, y) 
+z
+```
+
+Functions we can apply to vectors:
+
+```{r}
+sum(z) 
+prod(z) 
+max(z) 
+min(z)
+```
+
+### Other useful functions
+
+```{r}
+sort(z) 
+length(z)
+```
+
+# Practice 2
+
+See 02_Intro_to_R_pt1_Practice2.pdf
+
+Tip: If you're in the R console pane, you can use the up and down arrows to scroll through previous commands you've entered. If you want to edit one of those commands, scroll to it using the up arrow and then use the left arrow to move the cursor to where you want to start editing.

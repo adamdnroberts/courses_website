@@ -1,0 +1,38 @@
+project:
+  type: website
+
+website:
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Intro to Quant Analysis"
+        href: intro-quant-analysis/index.qmd
+  sidebar:
+    - id: intro-quant-analysis
+      title: "Intro to Quant Analysis"
+      style: "floating"
+      search: true
+      contents:
+        - text: "Course Home"
+          href: intro-quant-analysis/index.qmd
+        - section: "Basics"
+          href: intro-quant-analysis/basics-summary.qmd
+          contents:
+            - intro-quant-analysis/Intro_to_R_basic_functions.qmd
+            - intro-quant-analysis/Intro_to_R_working_with_data.qmd
+        - section: "Data Literacy"
+        - section: "Linear Regression"
+        - section: "Multiple Regression"
+        - text: "Hypothesis Testing Workshop"
+          href: intro-quant-analysis/hypothesis_testing_workshop.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+editor: visual

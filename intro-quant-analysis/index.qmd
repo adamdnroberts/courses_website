@@ -1,0 +1,17 @@
+---
+title: "COURSE CODE - Quantitative Analysis for Political Science"
+---
+
+# Course Description
+
+This course introduces students to statistical inference and data analysis, with an application to political science.
+
+# Learning Objectives
+
+-   TBA
+
+------------------------------------------------------------------------
+
+**Select Academic Term:**
+
+<a href="index.qmd"> <button class="button-61">2025</button> </a>

@@ -1,0 +1,11 @@
+---
+title: "Basics Summary"
+---
+
+These sections will cover the basics of how to use R. Topics will include:
+
+-   Basic calculations
+-   Assigning values to variables
+-   Vectors
+-   example of bimodal distribution: lawyer salaries https://www.nalp.org/salarydistrib#2024
+- helpful guide: https://introductory-r-workbook.netlify.app/02_Basics.html

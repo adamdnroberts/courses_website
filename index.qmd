@@ -1,0 +1,9 @@
+---
+title: "Course Materials"
+---
+
+Welcome to the course materials site. Select a course below to get started.
+
+## Courses
+
+-   [Intro to Quantitative Analysis](intro-quant-analysis/index.qmd) -- Statistical inference and data analysis for political science

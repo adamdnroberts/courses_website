@@ -1,0 +1,124 @@
+---
+title: "Intro to R: Working with Data"
+author: "Adam Roberts (adapted from Curt Signorino)"
+date: last-modified
+---
+
+## Working Directory
+
+To set the working directory, we will put it in a "setup" chunk. Replace the file path below with the path for your folder. Note for Windows users: use forward slashes. Example: "c:/Users//Desktop/psci200"
+
+```{r setup, include=T}
+# Clear memory
+rm(list=ls())
+knitr::opts_knit$set(root.dir = "C:/Users/adamd/Documents/psci200")
+```
+
+Now you should see your folder's path when you run the code below:
+
+```{r}
+getwd()
+```
+
+## Loading Data Sets
+
+R has many example data sets. To see all the available data sets, we can use `data()`.
+
+```{r}
+data()
+```
+
+We can check which objects and data sets we've already loaded with `ls()`.
+
+```{r}
+ls()
+```
+
+Let's load a data set called `cars`.
+
+```{r}
+# Load the "cars" dataset
+data(cars)
+ls()
+```
+
+We see that we now have a data frame loaded. Let's use some commands to better understand the `cars` data set.
+
+```{r}
+# View the first few lines of the data frame
+head(cars)
+```
+
+```{r}
+# View the names of variables in the data frame
+names(cars)
+
+# Dimensions of the dataset
+dim(cars)  # rows, columns
+nrow(cars) # number of rows
+ncol(cars) # number of columns
+length(cars) # is this the number of rows?
+```
+
+Now that we understand a bit about the data set as a whole, let's try looking at a specific variable (column) in the data set.
+
+```{r}
+#speed  # ??
+cars$speed  # Refer to variables with $
+cars$dist
+
+# Summary statistics
+mean(cars$speed)
+median(cars$dist)
+
+# Plotting
+plot(cars$speed, cars$dist, xlab="Speed", ylab="Distance")
+```
+
+### Loading an External R Data Set
+
+While are has a lot of built in data sets, most of the time we will want to load data from elsewhere. For this practice, we will load a survey from PEW that measured public opinion about Obama's economic performance.
+
+```{r}
+# obamaecon = {1, 2, 3} where 1 is poor, 2 is neutral, 3 is favorable
+# Load the dataset
+load('PEWJan15.rdata')
+ls()
+```
+
+Let's explore the data set.
+
+```{r}
+names(pewjan15)
+head(pewjan15)
+pewjan15$age
+
+# Tables
+table(pewjan15$sex, pewjan15$attend)
+tab = table(pewjan15$sex, pewjan15$attend)
+stab = sum(tab)
+tab / stab
+```
+
+## Help and Apropos
+
+If you know a command name, but don't know how to use it, use `help` or `?`.
+
+```{r}
+help('seq')
+?seq
+```
+
+If you don't know the exact name of a command but know part of it, use `apropos`.
+
+```{r}
+apropos('tabl')
+```
+
+Else, use Google or an LLM to find a function that will suit your needs.
+
+# Practice Session
+
+```{r}
+# Add your practice code here
+```
