@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a **Quarto website** that hosts materials for multiple courses. Each course lives in its own subfolder with its own sidebar navigation. The site is published to Quarto Pub at `adamdnroberts.quarto.pub`.
+Multi-course Quarto website for political science courses. Each course lives in its own subfolder with sidebar navigation. Published to Quarto Pub at `adamdnroberts.quarto.pub`.
 
 ## Build Commands
 
@@ -15,43 +15,36 @@ This is a **Quarto website** that hosts materials for multiple courses. Each cou
 
 ## Architecture
 
-- `_quarto.yml` — Site configuration: navbar for course switching, per-course sidebars, theme (cosmo + brand), and format settings
-- `_publish.yml` — Quarto Pub deployment config
-- `_site/` — Generated output directory (do not edit directly)
-- `.quarto/_freeze/` — Cached R execution results so pages don't need to re-run R code on every render
-- `_documents/` — Syllabus PDFs and LaTeX source files
-- `styles.css` — Custom CSS overrides
-- `index.qmd` — Site-wide landing page with links to each course
-- `about.qmd` — About page
+The site uses a **navbar + multi-sidebar** pattern defined in `_quarto.yml`:
+- `website.navbar` — top-level nav linking to each course
+- `website.sidebar` — list of sidebar configs, one per course, keyed by `id`
 
-### Multi-Course Structure
+### Key directories
+- `<course_folder>/` — one per course, each with an `index.qmd` and content pages
+- `_documents/` — syllabus PDFs and LaTeX source files (not rendered by Quarto)
+- `_site/` — generated output (gitignored, do not edit)
+- `.quarto/_freeze/` — cached R execution results
 
-Each course has its own folder with an `index.qmd` landing page and content `.qmd` files. Sidebar navigation for each course is defined in `_quarto.yml` under `website.sidebar` as a list of sidebar configs keyed by `id`. The top-level navbar (`website.navbar`) links to each course.
+### Current courses
+- `intro_quant_analysis/` — R basics, data analysis, hypothesis testing; has `.rdata` files co-located with the `.qmd` pages that use them
+- `elections_accountability/` — weekly reading pages (`week01.qmd`–`week12.qmd`) linked from the course index
+- `intro_comparative_politics/` — landing page only
 
-### Courses
+## Conventions
 
-#### `intro_quant_analysis/` — Intro to Quantitative Analysis
-- `index.qmd` — Course landing page
-- `basics_summary.qmd` — Section overview for R basics
-- `intro_to_r_basic_functions.qmd` — R fundamentals: calculator, variables, vectors
-- `intro_to_r_working_with_data.qmd` — Loading and exploring datasets in R
-- `hypothesis_testing_workshop.qmd` — Hypothesis testing exercises (uses `tidyverse`)
-- `pew_jan_15.rdata`, `euro_ir_data.rdata` — R datasets used by workshop/lecture files
+- **Naming:** all files and folders use snake_case
+- **R code chunks:** Quarto syntax `` ```{r} `` with `#|` YAML-style chunk options
+- **Editor:** `visual` mode set in `_quarto.yml` (RStudio visual editor)
+- **Hardcoded paths:** some `.qmd` files have instructor-specific local paths in `knitr::opts_knit$set(root.dir = ...)` and `load()` calls — don't change these without checking with the instructor
 
-Sidebar sections for "Data Literacy", "Linear Regression", and "Multiple Regression" exist in the nav but have no content pages yet.
+## Adding a New Course
 
-#### `elections_accountability/` — Elections & Accountability
-- `index.qmd` — Course landing page with linked weekly schedule
-- `week01.qmd` through `week12.qmd` — Weekly reading pages
+1. Create `<course_name>/index.qmd` with course landing page content
+2. Add a navbar entry under `website.navbar.left` in `_quarto.yml`
+3. Add a sidebar entry under `website.sidebar` in `_quarto.yml` with a matching `id`
+4. Add a link to the course on the root `index.qmd`
 
-#### `intro_comparative_politics/` — Intro to Comparative Politics
-- `index.qmd` — Course landing page
+## Gotchas
 
-## Key Conventions
-
-- All file and folder names use snake_case
-- R code chunks use Quarto syntax: ` ```{r} ` with optional `#|` YAML-style chunk options (e.g., `#| label: prob1b`)
-- The editor mode is set to `visual` in `_quarto.yml` (RStudio visual editor)
-- Some .qmd files have hardcoded local file paths (e.g., `C:/Users/adamd/...`) in `knitr::opts_knit$set(root.dir = ...)` and `load()` calls — these are instructor-specific
-- The project uses an RStudio `.Rproj` file for IDE integration
-- When adding a new course, create a folder, add its sidebar config to `_quarto.yml`, and add a navbar entry
+- **Stale freeze cache after renames:** if you rename `.qmd` files or data files, delete the old entries in `.quarto/_freeze/` and any `*_files/` directories next to the `.qmd`. Quarto caches execution results keyed by the old filename and will error on `readdir` if the cached path no longer exists.
+- **`hypothesis_testing_workshop.qmd`** has `execute: eval: false` in its front matter because it loads a data file (`dog-Oct.rdata`) from a hardcoded local path that won't exist on other machines.
