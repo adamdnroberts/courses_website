@@ -7,25 +7,43 @@ website:
       - text: "Home"
         href: index.qmd
       - text: "Intro to Quant Analysis"
-        href: intro-quant-analysis/index.qmd
+        href: intro_quant_analysis/index.qmd
+      - text: "Elections & Accountability"
+        href: elections_accountability/index.qmd
+      - text: "Intro to Comparative Politics"
+        href: intro_comparative_politics/index.qmd
   sidebar:
-    - id: intro-quant-analysis
+    - id: intro_quant_analysis
       title: "Intro to Quant Analysis"
       style: "floating"
       search: true
       contents:
         - text: "Course Home"
-          href: intro-quant-analysis/index.qmd
+          href: intro_quant_analysis/index.qmd
         - section: "Basics"
-          href: intro-quant-analysis/basics-summary.qmd
+          href: intro_quant_analysis/basics_summary.qmd
           contents:
-            - intro-quant-analysis/Intro_to_R_basic_functions.qmd
-            - intro-quant-analysis/Intro_to_R_working_with_data.qmd
+            - intro_quant_analysis/intro_to_r_basic_functions.qmd
+            - intro_quant_analysis/intro_to_r_working_with_data.qmd
         - section: "Data Literacy"
         - section: "Linear Regression"
         - section: "Multiple Regression"
         - text: "Hypothesis Testing Workshop"
-          href: intro-quant-analysis/hypothesis_testing_workshop.qmd
+          href: intro_quant_analysis/hypothesis_testing_workshop.qmd
+    - id: elections_accountability
+      title: "Elections & Accountability"
+      style: "floating"
+      search: true
+      contents:
+        - text: "Course Home"
+          href: elections_accountability/index.qmd
+    - id: intro_comparative_politics
+      title: "Intro to Comparative Politics"
+      style: "floating"
+      search: true
+      contents:
+        - text: "Course Home"
+          href: intro_comparative_politics/index.qmd
 
 format:
   html:

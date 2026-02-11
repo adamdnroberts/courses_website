@@ -19,6 +19,7 @@ This is a **Quarto website** that hosts materials for multiple courses. Each cou
 - `_publish.yml` — Quarto Pub deployment config
 - `_site/` — Generated output directory (do not edit directly)
 - `.quarto/_freeze/` — Cached R execution results so pages don't need to re-run R code on every render
+- `_documents/` — Syllabus PDFs and LaTeX source files
 - `styles.css` — Custom CSS overrides
 - `index.qmd` — Site-wide landing page with links to each course
 - `about.qmd` — About page
@@ -29,18 +30,26 @@ Each course has its own folder with an `index.qmd` landing page and content `.qm
 
 ### Courses
 
-#### `intro-quant-analysis/` — Intro to Quantitative Analysis
+#### `intro_quant_analysis/` — Intro to Quantitative Analysis
 - `index.qmd` — Course landing page
-- `basics-summary.qmd` — Section overview for R basics
-- `Intro_to_R_basic_functions.qmd` — R fundamentals: calculator, variables, vectors
-- `Intro_to_R_working_with_data.qmd` — Loading and exploring datasets in R
+- `basics_summary.qmd` — Section overview for R basics
+- `intro_to_r_basic_functions.qmd` — R fundamentals: calculator, variables, vectors
+- `intro_to_r_working_with_data.qmd` — Loading and exploring datasets in R
 - `hypothesis_testing_workshop.qmd` — Hypothesis testing exercises (uses `tidyverse`)
-- `PEWJan15.rdata`, `euroIRdata.rdata` — R datasets used by workshop/lecture files
+- `pew_jan_15.rdata`, `euro_ir_data.rdata` — R datasets used by workshop/lecture files
 
 Sidebar sections for "Data Literacy", "Linear Regression", and "Multiple Regression" exist in the nav but have no content pages yet.
 
+#### `elections_accountability/` — Elections & Accountability
+- `index.qmd` — Course landing page with linked weekly schedule
+- `week01.qmd` through `week12.qmd` — Weekly reading pages
+
+#### `intro_comparative_politics/` — Intro to Comparative Politics
+- `index.qmd` — Course landing page
+
 ## Key Conventions
 
+- All file and folder names use snake_case
 - R code chunks use Quarto syntax: ` ```{r} ` with optional `#|` YAML-style chunk options (e.g., `#| label: prob1b`)
 - The editor mode is set to `visual` in `_quarto.yml` (RStudio visual editor)
 - Some .qmd files have hardcoded local file paths (e.g., `C:/Users/adamd/...`) in `knitr::opts_knit$set(root.dir = ...)` and `load()` calls — these are instructor-specific

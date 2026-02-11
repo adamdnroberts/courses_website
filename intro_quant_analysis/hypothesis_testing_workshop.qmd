@@ -2,7 +2,9 @@
 title: "Workshop: Hypothesis Tests"
 author: "Adam Roberts (adapted from Curt Signorino)"
 date: last-modified
-editor: visual 
+editor: visual
+execute:
+  eval: false
 ---
 
 ## Introduction

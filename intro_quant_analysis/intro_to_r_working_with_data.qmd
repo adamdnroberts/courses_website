@@ -82,22 +82,22 @@ While are has a lot of built in data sets, most of the time we will want to load
 ```{r}
 # obamaecon = {1, 2, 3} where 1 is poor, 2 is neutral, 3 is favorable
 # Load the dataset
-load('PEWJan15.rdata')
+#load('pew_jan_15.rdata')
 ls()
 ```
 
 Let's explore the data set.
 
 ```{r}
-names(pewjan15)
-head(pewjan15)
-pewjan15$age
-
-# Tables
-table(pewjan15$sex, pewjan15$attend)
-tab = table(pewjan15$sex, pewjan15$attend)
-stab = sum(tab)
-tab / stab
+# names(pewjan15)
+# head(pewjan15)
+# pewjan15$age
+# 
+# # Tables
+# table(pewjan15$sex, pewjan15$attend)
+# tab = table(pewjan15$sex, pewjan15$attend)
+# stab = sum(tab)
+# tab / stab
 ```
 
 ## Help and Apropos
@@ -105,8 +105,8 @@ tab / stab
 If you know a command name, but don't know how to use it, use `help` or `?`.
 
 ```{r}
-help('seq')
-?seq
+# help('seq')
+# ?seq
 ```
 
 If you don't know the exact name of a command but know part of it, use `apropos`.
